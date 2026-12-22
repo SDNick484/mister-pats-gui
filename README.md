@@ -534,7 +534,8 @@ dated. Finished work is recorded in [CHANGELOG.md](CHANGELOG.md), not here.
       and one folder per game are one game with a choice of floppy. A folder whose files carry different titles
       ("Boot.d64", "Data.d64") is still read file by file, and so are `_a` style names; sample folders are wanted.
 - [ ] **Zaparoo.** Work together with Zaparoo: launches started by Zaparoo (NFC tags and similar) must
-      not conflict with the GUI, and the GUI must be reachable again afterwards.
+      not conflict with the GUI, and the GUI must be reachable again afterwards. The GUI now makes way for such a
+      launch and tells Zaparoo about its own; still to be confirmed on a MiSTer.
 - [ ] **Localisation.** Everything is English today, with the strings still inline; extracting
       them is the prerequisite.
 - [ ] **A web interface for managing the library** from a computer or phone, rather than with

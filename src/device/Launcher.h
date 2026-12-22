@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include "ActiveGame.h"
+
 struct Game;
 struct GameSystem;
 
@@ -11,6 +13,10 @@ struct GameSystem;
 // FIFO. Delegating keeps core loading, ROM mounting and the in-game OSD in proven code.
 class Launcher {
 public:
+    // The file names are parameters for the tests only.
+    explicit Launcher(const std::string &commandFifo = kCommandFifo, const std::string &activeGameFile = ActiveGame::kFile)
+        : commandFifo_(commandFifo), activeGameFile_(activeGameFile) {}
+
     // Builds and prints the MGL but keeps it to itself. Which menu slot a core expects can
     // only be read off its Verilog source, so being able to check the result without seizing
     // the television is what makes that mapping testable at all.
@@ -21,14 +27,18 @@ public:
     // put in the MGL; returning the same path changes nothing. Empty = no resolver.
     void setCoreResolver(std::function<std::string(const std::string &)> resolver) { resolveCore_ = std::move(resolver); }
 
-    bool launchGame(const GameSystem &system, const Game &game);
+    // Whether Zaparoo is told about the game (ActiveGame.h). Attract mode says No: nobody chose that game, and the ones after it are started by
+    // its helper, so Zaparoo would go on naming the first.
+    enum class Report { Yes, No };
+
+    bool launchGame(const GameSystem &system, const Game &game, Report report = Report::Yes);
     bool launchCore(const GameSystem &system);
     bool launchPhysicalDisc(const std::string &mglPath);
 
     // An arcade .mra is self-describing — MiSTer's own loader branches on the extension and
     // parses it directly (see support/arcade/mra_loader.cpp), unlike every other system here,
     // which needs an .mgl naming a core plus a ROM. No .mgl is written for this path at all.
-    bool launchArcade(const std::string &mraPath, const std::string &name);
+    bool launchArcade(const std::string &mraPath, const std::string &name, Report report = Report::Yes);
 
     // For the attract mode (docs: _vnext/ATTRACT-MODE.md): everything launchGame() does except writing the MGL file and sending the command.
     // `value` is the complete MGL text, or the .mra path for an arcade game (loaded directly). Disc-based systems are not prepared.
@@ -71,8 +81,11 @@ private:
     bool writeMgl(const std::string &core, const std::string &romPath, int fileIndex,
                   char fileType);
     bool sendCommand(const std::string &command);
+    void reportStarted(const std::string &path, Report report) const;
     void rememberStarted(const std::string &system, const std::string &path, const std::string &title) const;
 
+    std::string commandFifo_;
+    std::string activeGameFile_;
     std::string error_;
     std::string mgl_;
     bool dryRun_ = false;

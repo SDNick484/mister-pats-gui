@@ -8,6 +8,7 @@
 #include "BackupTask.h"
 #include "ui-framework/render/soft/Canvas.h"
 #include "Console.h"
+#include "CoreWatch.h"
 #include "DiscArtworkService.h"
 #include "GameScreenshotService.h"
 #include "TheGamesDBClient.h"
@@ -127,6 +128,8 @@ private:
     VideoPlayer videoPlayer_;
     GamePreview gamePreview_;
     DiscCoreInstaller discCoreInstaller_;
+    CoreWatch coreWatch_;
+    float coreWatchTimer_ = 0.0f;
     float framebufferWatchTimer_ = 0.0f;
     long framebufferResCount_ = -1;
     int framebufferResLogged_ = 0;

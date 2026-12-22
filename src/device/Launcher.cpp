@@ -284,11 +284,11 @@ bool Launcher::sendCommand(const std::string &command) {
         return true;
     }
 
-    const int fifoFd = open(kCommandFifo, O_WRONLY | O_CLOEXEC);
+    const int fifoFd = open(commandFifo_.c_str(), O_WRONLY | O_CLOEXEC);
     FILE *fifo = fifoFd >= 0 ? fdopen(fifoFd, "w") : nullptr;
     if (!fifo) {
         if (fifoFd >= 0) close(fifoFd);
-        error_ = std::string("cannot open ") + kCommandFifo +
+        error_ = "cannot open " + commandFifo_ +
                  " - is the MiSTer binary running?";
         return false;
     }
@@ -304,6 +304,10 @@ std::string Launcher::coreFor(const GameSystem &system) const {
     return chosen.empty() ? system.core : chosen;
 }
 
+void Launcher::reportStarted(const std::string &path, Report report) const {
+    if (!dryRun_ && report == Report::Yes) ActiveGame::report(path, activeGameFile_);
+}
+
 void Launcher::rememberStarted(const std::string &system, const std::string &path, const std::string &title) const {
     if (dryRun_) return;
     auto oneLine = [](std::string text) { for (char &c : text) if (c == '\n' || c == '\r') c = ' '; return text; };
@@ -315,11 +319,11 @@ void Launcher::rememberStarted(const std::string &system, const std::string &pat
     }
 }
 
-bool Launcher::launchGame(const GameSystem &system, const Game &game) {
+bool Launcher::launchGame(const GameSystem &system, const Game &game, Report report) {
     error_.clear();
 
     if (system.isArcade) {
-        if (!launchArcade(game.path, game.name)) return false;
+        if (!launchArcade(game.path, game.name, report)) return false;
         rememberStarted(system.name, game.path, game.name);
         return true;
     }
@@ -350,6 +354,7 @@ bool Launcher::launchGame(const GameSystem &system, const Game &game) {
     slotFor(system, romPath, index, type);
     if (!writeMgl(coreFor(system), romPath, index, type)) return false;
     if (!sendCommand(std::string("load_core ") + kMglPath)) return false;
+    reportStarted(romPath, report);
     rememberStarted(system.name, game.path, game.name);
     return true;
 }
@@ -407,7 +412,7 @@ bool Launcher::autoStartDisk(const GameSystem &system, const std::string &romPat
     return WIFEXITED(status) && WEXITSTATUS(status) == 0;
 }
 
-bool Launcher::launchArcade(const std::string &mraPath, const std::string &name) {
+bool Launcher::launchArcade(const std::string &mraPath, const std::string &name, Report report) {
     error_.clear();
     mgl_.clear();
 
@@ -417,7 +422,9 @@ bool Launcher::launchArcade(const std::string &mraPath, const std::string &name)
         return false;
     }
 
-    return sendCommand(std::string("load_core ") + mraPath);
+    if (!sendCommand(std::string("load_core ") + mraPath)) return false;
+    reportStarted(mraPath, report);
+    return true;
 }
 
 bool Launcher::launchCore(const GameSystem &system) {

@@ -692,6 +692,20 @@ int App::run() {
             break;
         }
 
+        // Another program (Zaparoo, a script) started a core: Main_MiSTer leaves the GUI running, and the GUI would keep the controllers from the
+        // game. No launch sound, the core is running already. A screenshot session goes on, as it does above.
+        coreWatchTimer_ -= dt;
+        if (coreWatchTimer_ <= 0.0f && options_.shotsDir.empty()) {
+            coreWatchTimer_ = 0.5f;
+            if (coreWatch_.otherCoreStarted()) {
+                input_.releaseAll();
+                console_.release();
+                DebugLog::info("run: another program started a core, handed control to it");
+                std::printf("app: standing down, another program started a core\n");
+                break;
+            }
+        }
+
         // One system per frame while scanning, one game per frame while fetching artwork.
         // Pacing the work this way is what keeps the interface alive and stops the drive
         // being hammered flat out.

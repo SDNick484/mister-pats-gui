@@ -17,6 +17,9 @@ Settings → System:
 The idle time of **Screensaver** is the time before the first game starts. The first game starts like any other launch; after that the
 games change by themselves, for as long as nobody touches the controller (an evening, if that is what you want).
 
+The GUI does not report these games to Zaparoo Core, not even one you keep, so that they do not fill its history. Zaparoo may still notice
+some of them by itself.
+
 ## Controls while it runs
 
 | Input | Result |

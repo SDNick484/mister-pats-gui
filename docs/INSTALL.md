@@ -185,6 +185,9 @@ otherwise the game would get no controller input. To leave the game, open the co
 button of the pad, or F12) and choose **Reboot** at the bottom of its menu. A short press reloads the menu core and
 the GUI comes back on its own; **holding** the button does a cold reboot instead.
 
+The GUI also makes way when another program, such as Zaparoo or a script, starts a game while it is on screen. With Zaparoo Core
+installed, the GUI tells it which game you started, so that Zaparoo shows it as playing and keeps it in its history.
+
 ## Updating
 
 Open **Settings → Updates**, choose **Check now**, review the release notes, then choose

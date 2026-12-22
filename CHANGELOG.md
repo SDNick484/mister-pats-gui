@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Zaparoo knows which game you started.** With Zaparoo Core installed, the GUI writes the path of the game it starts to `/tmp/ACTIVEGAME`, the file Zaparoo watches. Zaparoo works the game out from what the MiSTer program reports, and a game inside a zip gets lost there, so it was missing from "now playing" and the history. Nothing is written without Zaparoo. The games of the attract mode are not reported.
+
+### Fixed
+
+- **A game started by another program had no controller.** When Zaparoo or a script started a game while the GUI was on screen, the GUI kept running behind it and held the controllers. It now ends within about half a second, as it does for a game of its own, and comes back with the menu core.
+
 ## [0.10.10] - 2026-12-22
 
 ### Added

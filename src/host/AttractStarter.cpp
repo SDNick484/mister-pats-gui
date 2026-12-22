@@ -187,7 +187,7 @@ bool AttractStarter::start(const Settings &settings) {
                    " minutes each, source " + source);
     if (!spawnHelper(queuePath)) return false;
     // The first game starts here, like any launch: the GUI then ends with a core already loading and the Main does not bring it back.
-    if (!launcher_.launchGame(*chosen[0].system, chosenGames[0])) {
+    if (!launcher_.launchGame(*chosen[0].system, chosenGames[0], Launcher::Report::No)) {
         error_ = launcher_.lastError();
         unlink(queuePath.c_str());   // the helper sees the queue go and ends
         return false;

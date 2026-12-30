@@ -601,7 +601,7 @@ should be trivially dismissible:
 
 All mockups below use this project's existing bottom-bar hint convention (see any current
 screen) and reuse the tile-grid list style already established for
-[SystemVisibilityScreen](../src/legacy/SystemVisibilityScreen.h) ("Manage systems") — a full-height list
+SystemVisibilityScreen ("Manage systems") — a full-height list
 on the left, detail/preview on the right, since a controller list is structurally the same kind
 of screen.
 
